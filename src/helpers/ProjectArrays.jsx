@@ -1,8 +1,9 @@
 const menuItems = [
   { id: 1, name: "Home", path: "/" },
+  { id: 2, name: "Shop", path: "/product" },
   { id: 3, name: "About", path: "/about" },
-  { id: 2, name: "Contact", path: "/contact" },
-  { id: 4, name: "Sign Up", path: "/signup" },
+  { id: 4, name: "Contact", path: "/contact" },
+  { id: 5, name: "Sign Up", path: "/signup" },
 ];
 
 const footerLinks = [
@@ -13,7 +14,7 @@ const footerLinks = [
       { label: "Login / Register", path: "/login" },
       { label: "Cart", path: "/cart" },
       { label: "Wishlist", path: "/wishlist" },
-      { label: "Shop", path: "/shop" },
+      { label: "Shop", path: "/product" },
     ],
   },
   {
@@ -27,6 +28,4 @@ const footerLinks = [
   },
 ];
 
-
-
-export { menuItems ,footerLinks};
+export { menuItems, footerLinks };

@@ -4,6 +4,8 @@
 @import "tailwindcss";
 
 @theme {
+  --breakpoint-xs: 400px;
+
   --font-inter: "Inter", sans-serif;
   --font-poppins: "Poppins", sans-serif;
 
@@ -16,6 +18,12 @@
 }
 
 @utility font-popins {
+  font-family: var(--font-poppins);
+}
+
+@utility title14PXRegular {
+  font-size: 14px;
+  font-weight: 400;
   font-family: var(--font-poppins);
 }
 
