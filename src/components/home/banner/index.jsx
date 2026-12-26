@@ -9,6 +9,8 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Slider from "react-slick";
 import allImages from "@/helpers/imageProvider";
+import Link from "next/link";
+import { slugify } from "@/utils/format";
 
 const Banner = () => {
   var settings = {
@@ -34,9 +36,12 @@ const Banner = () => {
                   key={id}
                   className="flex flex-shrink-0 justify-between items-center pr-5 hover:bg-gray-100 transition-all group"
                 >
-                  <span className="title14PXRegular py-3 md:py-4 px-4 md:px-0 cursor-pointer group-hover:md:pl-5 transition-all whitespace-nowrap">
+                  <Link
+                    href={`/product?category=${encodeURIComponent(slugify(items.category))}`}
+                    className="title14PXRegular py-3 md:py-4 px-4 md:px-0 cursor-pointer group-hover:md:pl-5 transition-all whitespace-nowrap"
+                  >
                     {items.category}
-                  </span>
+                  </Link>
                   <span className="hidden md:block">{allIcon.righiangle}</span>
                 </li>
               ))}
@@ -50,14 +55,18 @@ const Banner = () => {
                 .fill(allImages.bannerimg)
                 .map((imgSrc, idx) => (
                   <div key={idx} className="outline-none">
-                    <div className="relative h-[200px] sm:h-[300px] md:h-[473px] w-full">
+                    <Link
+                      href="/product"
+                      aria-label="Shop featured offers"
+                      className="block relative h-[200px] sm:h-[300px] md:h-[473px] w-full"
+                    >
                       <Image
                         src={imgSrc}
                         alt={`Banner ${idx + 1}`}
                         fill
                         className="rounded-md md:rounded-none"
                       />
-                    </div>
+                    </Link>
                   </div>
                 ))}
             </Slider>

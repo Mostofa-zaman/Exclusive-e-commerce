@@ -2,79 +2,50 @@
 
 import React from "react";
 
-const ProductPageLeft = ({
-  categoryData,
-  isLoading,
+const CategorySidebar = ({
+  categoryData = [],
+  isLoading = false,
+  selectedCategory = "All",
   setSelectedCategory,
 }) => {
   return (
-    <div
-      className="
-        w-full
-        md:w-[35%]
-        lg:w-[20%]
-      "
-    >
-      {/* TITLE */}
-      <h1 className="text-lg md:text-xl font-bold font-poppins pt-6 md:pt-10">
+    <aside className="w-full lg:w-[20%] shrink-0">
+      <h2 className="text-lg md:text-xl font-bold font-poppins pt-2 lg:pt-6">
         Shop by Category
-      </h1>
+      </h2>
 
-      {/* LOADING */}
       {isLoading ? (
-        <ul className="pt-6 md:pt-8 space-y-3">
+        <ul className="pt-6 space-y-3">
           {Array(8)
             .fill("")
             .map((_, index) => (
-              <li
-                key={index}
-                className="animate-pulse bg-gray-300 h-6 rounded"
-              ></li>
+              <li key={index} className="animate-pulse bg-gray-200 h-6 rounded" />
             ))}
         </ul>
       ) : (
-        /* CATEGORY LIST */
-        <ul className="pt-6 md:pt-8 space-y-1">
-
-          {/* ALL */}
-          <li
-            onClick={() => setSelectedCategory("All")}
-            className="
-              py-2 md:py-3
-              px-2
-              cursor-pointer
-              font-poppins
-              hover:bg-gray-200
-              rounded
-              transition
-            "
-          >
-            All
-          </li>
-
-          {/* DYNAMIC CATEGORIES */}
-          {categoryData?.map((item, index) => (
-            <li
-              key={index}
-              onClick={() => setSelectedCategory(item)}
-              className="
-                py-2 md:py-3
-                px-2
-                cursor-pointer
-                capitalize
-                font-poppins
-                hover:bg-gray-200
-                rounded
-                transition
-              "
-            >
-              {item}
-            </li>
-          ))}
+        <ul className="pt-4 lg:pt-6 flex flex-row lg:flex-col gap-1 overflow-x-auto lg:overflow-x-visible no-scrollbar">
+          {["All", ...categoryData].map((category) => {
+            const active = selectedCategory === category;
+            return (
+              <li key={category} className="shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory(category)}
+                  className={`cursor-pointer py-2 md:py-3 px-3 rounded text-left font-poppins capitalize transition whitespace-nowrap w-full ${
+                    active
+                      ? "bg-[#DB4444] text-white font-medium"
+                      : "hover:bg-gray-100 text-gray-800"
+                  }`}
+                >
+                  {category.replace(/-/g, " ")}
+                </button>
+              </li>
+            );
+          })}
         </ul>
       )}
-    </div>
+    </aside>
   );
 };
 
-export default ProductPageLeft;
+export default CategorySidebar;

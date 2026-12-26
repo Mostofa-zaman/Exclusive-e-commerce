@@ -1,6 +1,6 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { mockCategories, mockProducts } from "@/data/mockProducts";
-import { slugify } from "@/utils/format";
+import { getDiscountedPrice, normalizeCategory, slugify } from "@/utils/format";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "https://dummyjson.com/";
 
@@ -9,9 +9,9 @@ const buildProductsQuery = (params = {}) => {
   if (params.limit) search.set("limit", String(params.limit));
   if (params.skip) search.set("skip", String(params.skip));
   if (params.category && params.category !== "All")
-    search.set("category", slugify(params.category));
+    search.set("category", normalizeCategory(params.category));
   if (params.search) search.set("q", String(params.search));
-  if (params.sortBy && ["price", "rating", "title"].includes(params.sortBy)) {
+  if (params.sortBy && ["rating", "title"].includes(params.sortBy)) {
     search.set("sortBy", params.sortBy);
     search.set("order", params.order || "asc");
   }
@@ -21,7 +21,7 @@ const buildProductsQuery = (params = {}) => {
 
 const applyLocalFilters = (products, params = {}) => {
   let list = [...products];
-  const category = params.category && slugify(params.category);
+  const category = params.category && normalizeCategory(params.category);
   if (category && category !== "all") {
     list = list.filter((item) => slugify(item.category) === category);
   }
@@ -35,10 +35,10 @@ const applyLocalFilters = (products, params = {}) => {
     );
   }
   if (params.minPrice != null && params.minPrice !== "") {
-    list = list.filter((item) => item.price >= Number(params.minPrice));
+    list = list.filter((item) => getDiscountedPrice(item) >= Number(params.minPrice));
   }
   if (params.maxPrice != null && params.maxPrice !== "") {
-    list = list.filter((item) => item.price <= Number(params.maxPrice));
+    list = list.filter((item) => getDiscountedPrice(item) <= Number(params.maxPrice));
   }
   if (params.minRating) {
     list = list.filter((item) => item.rating >= Number(params.minRating));
@@ -46,9 +46,17 @@ const applyLocalFilters = (products, params = {}) => {
 
   if (params.sortBy) {
     const dir = params.order === "desc" ? -1 : 1;
+    const valueOf = (item) => {
+      if (params.sortBy === "discount") return item.discountPercentage || 0;
+      if (params.sortBy === "price") return getDiscountedPrice(item);
+      return item[params.sortBy] ?? 0;
+    };
     list.sort((a, b) => {
-      const av = params.sortBy === "discount" ? a.discountPercentage || 0 : a[params.sortBy] ?? 0;
-      const bv = params.sortBy === "discount" ? b.discountPercentage || 0 : b[params.sortBy] ?? 0;
+      const av = valueOf(a);
+      const bv = valueOf(b);
+      if (typeof av === "string" && typeof bv === "string") {
+        return av.localeCompare(bv) * dir;
+      }
       return (Number(av) - Number(bv)) * dir;
     });
   }
@@ -72,32 +80,12 @@ export const ProductApi = createApi({
         if (result.error) {
           return { data: paginate(applyLocalFilters(mockProducts, params), params.limit || 12, params.skip || 0) };
         }
-        let products = result.data?.products || [];
-        if (params.minPrice != null && params.minPrice !== "") {
-          products = products.filter((p) => p.price >= Number(params.minPrice));
-        }
-        if (params.maxPrice != null && params.maxPrice !== "") {
-          products = products.filter((p) => p.price <= Number(params.maxPrice));
-        }
-        if (params.minRating) {
-          products = products.filter((p) => p.rating >= Number(params.minRating));
-        }
-        if (params.sortBy === "discount") {
-          products.sort((a, b) =>
-            ((a.discountPercentage || 0) - (b.discountPercentage || 0)) *
-            (params.order === "desc" ? -1 : 1)
-          );
-        }
-        const hasLocalFilter =
-          params.minPrice != null ||
-          params.maxPrice != null ||
-          params.minRating ||
-          params.sortBy === "discount";
+        const products = applyLocalFilters(result.data?.products || [], params);
         return {
           data: {
             ...result.data,
             products,
-            total: hasLocalFilter ? products.length : result.data.total,
+            total: products.length,
           },
         };
       },

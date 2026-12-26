@@ -5,6 +5,7 @@ import ProductCommonLayout from "@/components/common/ProductCommonLayout";
 import ProductCard from "@/components/common/ProductCard";
 import Container from "@/components/common/Container";
 import Button from "@/components/common/Button";
+import Link from "next/link";
 import { useGetAllProductQuery } from "@/redux/api/productApi";
 
 const FlashSale = () => {
@@ -34,6 +35,7 @@ const FlashSale = () => {
           {/* VIEW ALL BUTTON SECTION */}
          <div className="flex justify-center items-center mt-6 sm:mt-10 md:mt-14 px-4">
   <div className="w-full sm:w-auto flex justify-center">
+    <Link href="/product">
     <Button
       className="
         w-full
@@ -51,6 +53,7 @@ const FlashSale = () => {
     >
       View All Products
     </Button>
+    </Link>
   </div>
 </div>
 

@@ -15,6 +15,25 @@ export const slugify = (value = "") =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
+/** Map promotional sidebar labels to catalog category slugs. */
+const CATEGORY_ALIASES = {
+  "woman-s-fashion": "womens-dresses",
+  "women-s-fashion": "womens-dresses",
+  "men-s-fashion": "mens-shirts",
+  electronics: "smartphones",
+  "home-lifestyle": "furniture",
+  medicine: "skin-care",
+  "sports-outdoor": "sports-accessories",
+  "baby-s-toys": "groceries",
+  "groceries-pets": "groceries",
+  "health-beauty": "skin-care",
+};
+
+export const normalizeCategory = (value = "") => {
+  const slug = slugify(value);
+  return CATEGORY_ALIASES[slug] || slug;
+};
+
 export const calculateOrderTotals = (items) => {
   const subtotal = items.reduce(
     (sum, item) => sum + getDiscountedPrice(item.product) * item.quantity,

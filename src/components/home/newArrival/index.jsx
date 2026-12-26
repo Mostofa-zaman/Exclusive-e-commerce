@@ -8,6 +8,7 @@ import womenCollection from "@/assets/womenCollection.png";
 import spekar from "@/assets/spekar.png";
 import perfume from "@/assets/perfume.png";
 import Image from "next/image";
+import Link from "next/link";
 
 const NewArrival = () => {
   return (
@@ -64,12 +65,12 @@ const NewArrival = () => {
                 Black and White version of the PS5 coming out on sale.
               </h3>
 
-              <a
-                href="#"
+              <Link
+                href="/product/7"
                 className="underline text-sm sm:text-base font-medium font-poppins"
               >
                 Shop Now
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -117,12 +118,12 @@ const NewArrival = () => {
                   Featured woman collections that give you another vibe.
                 </h3>
 
-                <a
-                  href="#"
+                <Link
+                  href="/product?category=womens-dresses"
                   className="underline text-sm sm:text-base font-medium font-poppins"
                 >
                   Shop Now
-                </a>
+                </Link>
               </div>
             </div>
 
@@ -158,12 +159,12 @@ const NewArrival = () => {
                     Amazon wireless speakers
                   </h3>
 
-                  <a
-                    href="#"
+                  <Link
+                    href="/product?category=mobile-accessories"
                     className="underline text-sm font-medium font-poppins"
                   >
                     Shop Now
-                  </a>
+                  </Link>
                 </div>
               </div>
 
@@ -196,12 +197,12 @@ const NewArrival = () => {
                     GUCCI INTENSE OUD EDP
                   </h3>
 
-                  <a
-                    href="#"
+                  <Link
+                    href="/product/6"
                     className="underline text-sm font-medium font-poppins"
                   >
                     Shop Now
-                  </a>
+                  </Link>
                 </div>
               </div>
 
