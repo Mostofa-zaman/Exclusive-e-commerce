@@ -1,12 +1,12 @@
 
-import Banner from "./components/home/banner/Index";
-import FlashSale from "./components/home/flashSale/Index";
-import Category from "./components/home/category/Index";
-import BestSelling from "./components/home/bestSelling/Index";
-import ExploreProduct from "./components/home/exploreProduct/Index";
-import Experience from "./components/home/experience/Index";
-import NewArrival from "./components/home/newArrival/Index";
-import CustomerService from "./components/home/coustomerService/Index";
+import Banner from "@/components/home/banner/index";
+import FlashSale from "@/components/home/flashSale/index";
+import Category from "@/components/home/category/index";
+import BestSelling from "@/components/home/bestSelling/index";
+import ExploreProduct from "@/components/home/exploreProduct/index";
+import Experience from "@/components/home/experience/index";
+import NewArrival from "@/components/home/newArrival/index";
+import CustomerService from "@/components/home/customerService/index";
 
 
 export default function Home() {

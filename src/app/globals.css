@@ -1,33 +1,89 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
 
-
 @import "tailwindcss";
 
 @theme {
-  /* for font */
   --font-inter: "Inter", sans-serif;
   --font-poppins: "Poppins", sans-serif;
 
-
-
+  --color-primary: #ffffff;
+  --color-secondary: #db4444;
+  --color-secondary2: #db4444;
+  --color-text2: #000000;
+  --color-text_black000000: #000000;
+  --color-accent-green: #00ff66;
 }
 
+@utility font-popins {
+  font-family: var(--font-poppins);
+}
 
-  .imagShadow {
-    position: relative;
-    z-index: 1;
+@utility title14PXSemiBold {
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-poppins);
+}
+
+@utility title16PXRegular {
+  font-size: 16px;
+  font-weight: 400;
+  font-family: var(--font-poppins);
+}
+
+@utility title16PXMedium {
+  font-size: 16px;
+  font-weight: 500;
+  font-family: var(--font-poppins);
+}
+
+@utility heading36PXMedium {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.2;
+  font-family: var(--font-inter);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
   }
-  .imagShadow::after {
-    position: absolute;
-    content: "";
-    left: 50%;
-    z-index: -1;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: 50px;
-    height: 50px;
- -webkit-box-shadow: 0px 0px 200px 120px rgba(217, 217, 217, 0.85);
--moz-box-shadow: 0px 0px 200px 120px rgba(217, 217, 217, 0.85);
-box-shadow: 0px 0px 200px 120px rgba(217, 217, 217, 0.85);
-  }
+}
+
+.imagShadow {
+  position: relative;
+  z-index: 1;
+}
+.imagShadow::after {
+  position: absolute;
+  content: "";
+  left: 50%;
+  z-index: -1;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 50px;
+  height: 50px;
+  -webkit-box-shadow: 0px 0px 200px 120px rgba(217, 217, 217, 0.85);
+  -moz-box-shadow: 0px 0px 200px 120px rgba(217, 217, 217, 0.85);
+  box-shadow: 0px 0px 200px 120px rgba(217, 217, 217, 0.85);
+}
+
+/* react-slick overrides */
+.custom-slider .slick-dots {
+  bottom: 16px;
+}
+
+.custom-slider .slick-dots li button::before {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.custom-slider .slick-dots li.slick-active button::before {
+  color: #db4444;
+}
+
+.slider-container .slick-slide > div {
+  height: 100%;
+}

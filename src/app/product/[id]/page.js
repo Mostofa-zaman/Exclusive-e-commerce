@@ -1,25 +1,19 @@
 "use client";
 
-import BreadCrumb from "@/app/components/common/BreadCrumb";
-import Container from "@/app/components/common/Container";
-import { useGetSingleProductQuery } from "@/app/features/api/ProductApi";
+import BreadCrumb from "@/components/common/BreadCrumb";
+import Container from "@/components/common/Container";
+import { useGetSingleProductQuery } from "@/redux/api/productApi";
 import { useParams } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 
 const ProductDetails = () => {
   const params = useParams();
   const id = params?.id;
   const { data, error, isLoading } = useGetSingleProductQuery(Number(id));
 
-  const images = data?.images || [];
-
-  const [mainImage, setMainImage] = useState(null);
-
-  useEffect(() => {
-    if (images.length > 0) {
-      setMainImage(images[0]);
-    }
-  }, [images]);
+  const images = data?.images?.length ? data.images : data?.thumbnail ? [data.thumbnail] : [];
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const mainImage = images[Math.min(activeImageIndex, images.length - 1)];
 
   const [zoomStyle, setZoomStyle] = useState({});
 
@@ -66,7 +60,7 @@ const ProductDetails = () => {
             >
               <img
                 src={mainImage}
-                alt="Product"
+                alt={product.title || "Product"}
                 className="w-full h-auto transition-transform duration-200 ease-in-out"
                 style={zoomStyle}
               />
@@ -78,7 +72,8 @@ const ProductDetails = () => {
                 <img
                   key={index}
                   src={img}
-                  onClick={() => setMainImage(img)}
+                  alt={`${product.title || "Product"} view ${index + 1}`}
+                  onClick={() => setActiveImageIndex(index)}
                   className={`size-16 sm:size-20 object-cover rounded-md cursor-pointer transition duration-300 ${
                     mainImage === img
                       ? "opacity-100 border-2 border-indigo-500"
