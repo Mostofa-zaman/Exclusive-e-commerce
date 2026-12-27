@@ -35,20 +35,23 @@ export const normalizeCategory = (value = "") => {
 };
 
 export const calculateOrderTotals = (items) => {
-  const subtotal = items.reduce(
-    (sum, item) => sum + getDiscountedPrice(item.product) * item.quantity,
-    0
-  );
+  const subtotal = items.reduce((sum, item) => {
+    const product = item.product || item;
+    return sum + getDiscountedPrice(product) * (item.quantity || 1);
+  }, 0);
   const shipping =
     items.length === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
   return {
     subtotal,
     shipping,
     total: subtotal + shipping,
-    savings: items.reduce(
-      (sum, item) =>
-        sum + ((item.product?.price || 0) - getDiscountedPrice(item.product)) * item.quantity,
-      0
-    ),
+    savings: items.reduce((sum, item) => {
+      const product = item.product || item;
+      return (
+        sum +
+        ((Number(product?.price) || 0) - getDiscountedPrice(product)) *
+          (item.quantity || 1)
+      );
+    }, 0),
   };
 };
