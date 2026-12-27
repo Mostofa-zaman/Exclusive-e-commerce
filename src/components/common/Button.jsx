@@ -2,6 +2,7 @@ import React from "react";
 
 const Button = ({
   onclick,
+  onClick,
   children,
   className = "",
   type = "button",
@@ -11,7 +12,7 @@ const Button = ({
   return (
     <button
       type={type}
-      onClick={onclick}
+      onClick={onClick || onclick}
       disabled={disabled}
       className={`
         cursor-pointer
