@@ -8,7 +8,7 @@ const getCategorySlug = (value) => normalizeCategory(value);
 
 const toCategorySlug = (value) => {
   const slug = getCategorySlug(value);
-  return slug || "uncategorized";
+  return slug;
 };
 
 const toCategoryList = (payload) => {
@@ -21,14 +21,16 @@ const buildProductsQuery = (params = {}) => {
   if (params.limit) search.set("limit", String(params.limit));
   if (params.skip) search.set("skip", String(params.skip));
   const category = getCategorySlug(params.category);
-  if (category && category !== "all") search.set("category", category);
   if (params.search) search.set("q", String(params.search).trim());
   if (params.sortBy && ["rating", "title"].includes(params.sortBy)) {
     search.set("sortBy", params.sortBy);
     search.set("order", params.order || "asc");
   }
   const qs = search.toString();
-  return `/products${qs ? `?${qs}` : ""}`;
+  const path = category && category !== "all"
+    ? `/products/category/${encodeURIComponent(category)}`
+    : "/products";
+  return `${path}${qs ? `?${qs}` : ""}`;
 };
 
 const applyLocalFilters = (products, params = {}) => {
@@ -41,9 +43,9 @@ const applyLocalFilters = (products, params = {}) => {
     const q = String(params.search).trim().toLowerCase();
     list = list.filter(
       (item) =>
-        item.title?.toLowerCase().includes(q) ||
-        item.brand?.toLowerCase().includes(q) ||
-        item.category?.toLowerCase().includes(q)
+        String(item.title || "").toLowerCase().includes(q) ||
+        String(item.brand || "").toLowerCase().includes(q) ||
+        getCategorySlug(item.category).replace(/-/g, " ").includes(q)
     );
   }
   if (params.minPrice != null && params.minPrice !== "") {
@@ -84,7 +86,7 @@ const paginate = (list, limit = 12, skip = 0) => ({
 
 export const ProductApi = createApi({
   reducerPath: "productApi",
-  baseQuery: fetchBaseQuery({ baseUrl: API_BASE_URL }),
+  baseQuery: fetchBaseQuery({ baseUrl: API_BASE_URL, timeout: 10000 }),
   endpoints: (build) => ({
     getProducts: build.query({
       queryFn: async (params = {}, _api, _extra, baseQuery) => {

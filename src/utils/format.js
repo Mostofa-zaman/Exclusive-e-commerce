@@ -27,10 +27,12 @@ export const slugify = (value = "") =>
 
 /** Map promotional sidebar labels to catalog category slugs. */
 const CATEGORY_ALIASES = {
+  "womans-fashion": "womens-dresses",
   "woman-s-fashion": "womens-dresses",
   "women-s-fashion": "womens-dresses",
+  "mens-fashion": "mens-shirts",
   "men-s-fashion": "mens-shirts",
-  electronics: "smartphones",
+  electronics: "mobile-accessories",
   "home-lifestyle": "furniture",
   medicine: "skin-care",
   "sports-outdoor": "sports-accessories",
