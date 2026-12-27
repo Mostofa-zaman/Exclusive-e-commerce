@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Container from "@/components/common/Container";
 import allImages from "@/helpers/imageProvider";
 import Button from "@/components/common/Button";
@@ -53,9 +54,10 @@ const SignIn = () => {
               2xl:w-[800px]
             "
           >
-            <img
+            <Image
               src={authImage}
-              alt="authImage"
+              alt="Shopping"
+              sizes="(min-width: 1536px) 800px, (min-width: 1280px) 700px, 500px"
               className="h-full w-full object-cover rounded-lg lg:rounded-none"
             />
           </figure>

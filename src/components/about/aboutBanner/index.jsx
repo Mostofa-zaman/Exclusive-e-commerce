@@ -46,7 +46,7 @@ const AboutBanner = () => {
               <Image
                 src={allImages.aboutimg}
                 alt="About Exclusive"
-                priority
+                loading="eager"
                 className="h-auto w-full max-w-[700px] object-cover"
               />
             </div>

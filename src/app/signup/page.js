@@ -2,6 +2,7 @@
 
 import React, { useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -62,9 +63,10 @@ export default function SignupPage() {
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center min-h-[60vh]">
           <div className="hidden lg:block">
-            <img
+            <Image
               src={authImage}
               alt="Shopping"
+              sizes="(max-width: 1023px) 100vw, 50vw"
               className="w-full max-h-[700px] object-cover rounded"
             />
           </div>

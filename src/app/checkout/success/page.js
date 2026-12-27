@@ -1,27 +1,39 @@
 "use client";
 
-import React, { Suspense, useEffect, useState } from "react";
+import React, { Suspense, useMemo, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { IoCheckmarkCircle } from "react-icons/io5";
 import Container from "@/components/common/Container";
 import { formatPrice } from "@/utils/format";
 
+const subscribeToOrder = () => () => {};
+const getOrderSnapshot = () => {
+  try {
+    return sessionStorage.getItem("exclusive.lastOrder");
+  } catch {
+    return null;
+  }
+};
+const getServerOrderSnapshot = () => null;
+
 const SuccessContent = () => {
   const searchParams = useSearchParams();
   const orderId = searchParams.get("order");
-  const [order, setOrder] = useState(null);
-
-  useEffect(() => {
+  const orderData = useSyncExternalStore(
+    subscribeToOrder,
+    getOrderSnapshot,
+    getServerOrderSnapshot
+  );
+  const order = useMemo(() => {
     try {
-      const raw = sessionStorage.getItem("exclusive.lastOrder");
-      if (!raw) return;
-      const parsed = JSON.parse(raw);
-      if (!orderId || parsed?.id === orderId) setOrder(parsed);
+      if (!orderData) return null;
+      const parsed = JSON.parse(orderData);
+      return !orderId || parsed?.id === orderId ? parsed : null;
     } catch {
-      // ignore
+      return null;
     }
-  }, [orderId]);
+  }, [orderData, orderId]);
 
   return (
     <Container className="py-16 md:py-24">

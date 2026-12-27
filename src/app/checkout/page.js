@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -13,6 +13,7 @@ import { clearCart, selectCartItems, selectCartTotals } from "@/redux/slices/car
 import { placeOrder } from "@/redux/slices/ordersSlice";
 import { selectUser } from "@/redux/slices/authSlice";
 import { formatPrice, getDiscountedPrice } from "@/utils/format";
+import useHydrated from "@/helpers/useHydrated";
 
 const checkoutSchema = z.object({
   fullName: z.string().min(2, "Full name is required"),
@@ -52,9 +53,7 @@ const CheckoutPage = () => {
   const items = useAppSelector(selectCartItems);
   const totals = useAppSelector(selectCartTotals);
   const user = useAppSelector(selectUser);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
+  const hydrated = useHydrated();
 
   const {
     register,
@@ -126,7 +125,7 @@ const CheckoutPage = () => {
     router.push(`/checkout/success?order=${encodeURIComponent(order.id)}`);
   };
 
-  if (!mounted) return null;
+  if (!hydrated) return null;
 
   return (
     <div className="bg-white">

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Suspense, useEffect, useState } from "react";
+import React, { Suspense, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -12,6 +12,7 @@ import { useAppDispatch, useAppSelector, useToast } from "@/redux/hooks";
 import { logout, selectIsAuthenticated, selectUser, updateProfile } from "@/redux/slices/authSlice";
 import { selectOrders } from "@/redux/slices/ordersSlice";
 import { formatPrice } from "@/utils/format";
+import useHydrated from "@/helpers/useHydrated";
 
 const profileSchema = z.object({
   name: z.string().min(2, "Name is required"),
@@ -42,19 +43,12 @@ const AccountContent = () => {
   const user = useAppSelector(selectUser);
   const isAuthenticated = useAppSelector(selectIsAuthenticated);
   const orders = useAppSelector(selectOrders);
-  const [activeTab, setActiveTab] = useState(searchParams.get("tab") === "orders" ? "orders" : "profile");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
+  const activeTab = searchParams.get("tab") === "orders" ? "orders" : "profile";
+  const hydrated = useHydrated();
 
   useEffect(() => {
-    const tab = searchParams.get("tab");
-    if (tab === "orders" || tab === "profile") setActiveTab(tab);
-  }, [searchParams]);
-
-  useEffect(() => {
-    if (mounted && !isAuthenticated) router.replace("/login");
-  }, [mounted, isAuthenticated, router]);
+    if (hydrated && !isAuthenticated) router.replace("/login");
+  }, [hydrated, isAuthenticated, router]);
 
   const {
     register,
@@ -97,7 +91,7 @@ const AccountContent = () => {
     router.push("/");
   };
 
-  if (!mounted || !isAuthenticated) {
+  if (!hydrated || !isAuthenticated) {
     return <Container className="py-20 text-center text-gray-500">Loading account...</Container>;
   }
 
@@ -117,14 +111,14 @@ const AccountContent = () => {
             <nav className="space-y-2 text-sm pl-4">
               <button
                 type="button"
-                onClick={() => setActiveTab("profile")}
+                onClick={() => router.replace("/my-account", { scroll: false })}
                 className={`cursor-pointer block text-left w-full ${activeTab === "profile" ? "text-[#DB4444]" : "text-gray-500 hover:text-black"}`}
               >
                 My Profile
               </button>
               <button
                 type="button"
-                onClick={() => setActiveTab("orders")}
+                onClick={() => router.replace("/my-account?tab=orders", { scroll: false })}
                 className={`cursor-pointer block text-left w-full ${activeTab === "orders" ? "text-[#DB4444]" : "text-gray-500 hover:text-black"}`}
               >
                 My Orders
