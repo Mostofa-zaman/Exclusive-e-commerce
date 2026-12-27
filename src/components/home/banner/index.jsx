@@ -64,6 +64,10 @@ const Banner = () => {
                         src={imgSrc}
                         alt={`Banner ${idx + 1}`}
                         fill
+                        priority={idx === 0}
+                        loading={idx === 0 ? "eager" : "lazy"}
+                        fetchPriority={idx === 0 ? "high" : "auto"}
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 75vw, 960px"
                         className="rounded-md md:rounded-none"
                       />
                     </Link>

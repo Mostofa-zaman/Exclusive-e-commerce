@@ -8,8 +8,18 @@ export const formatPrice = (value) => `$${(Number(value) || 0).toFixed(2)}`;
 export const getDiscountedPrice = (product) =>
   calculateDiscount(product?.price, product?.discountPercentage);
 
+const toCategoryString = (value) => {
+  if (value == null) return "";
+  if (typeof value === "string" || typeof value === "number") return String(value);
+  if (typeof value === "object") {
+    return String(value.slug || value.name || value.category || value.value || "");
+  }
+  return String(value);
+};
+
 export const slugify = (value = "") =>
-  String(value)
+  toCategoryString(value)
+    .trim()
     .toLowerCase()
     .replace(/[’']/g, "")
     .replace(/[^a-z0-9]+/g, "-")
@@ -33,6 +43,9 @@ export const normalizeCategory = (value = "") => {
   const slug = slugify(value);
   return CATEGORY_ALIASES[slug] || slug;
 };
+
+export const formatCategoryLabel = (value = "") =>
+  toCategoryString(value).replace(/-/g, " ").trim();
 
 export const calculateOrderTotals = (items) => {
   const subtotal = items.reduce((sum, item) => {

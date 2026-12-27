@@ -8,6 +8,7 @@ import ProductSkeleton from "@/components/common/ProductSkeleton";
 import CategorySidebar from "@/components/shop/CategorySidebar";
 import ProductGrid from "@/components/shop/ProductGrid";
 import { useGetCategoriesQuery } from "@/redux/api/productApi";
+import { normalizeCategory } from "@/utils/format";
 
 const DEFAULT_FILTERS = {
   search: "",
@@ -17,8 +18,15 @@ const DEFAULT_FILTERS = {
   sortBy: "",
 };
 
+const normalizeSelectedCategory = (value) => {
+  const slug = normalizeCategory(value);
+  return slug && slug !== "all" ? slug : "All";
+};
+
 const ShopContent = ({ initialCategory, initialSearch }) => {
-  const [selectedCategory, setSelectedCategory] = useState(initialCategory || "All");
+  const [selectedCategory, setSelectedCategory] = useState(
+    normalizeSelectedCategory(initialCategory)
+  );
   const [filters, setFilters] = useState({
     ...DEFAULT_FILTERS,
     search: initialSearch || "",

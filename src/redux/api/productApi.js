@@ -4,13 +4,25 @@ import { getDiscountedPrice, normalizeCategory, slugify } from "@/utils/format";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "https://dummyjson.com/";
 
+const getCategorySlug = (value) => normalizeCategory(value);
+
+const toCategorySlug = (value) => {
+  const slug = getCategorySlug(value);
+  return slug || "uncategorized";
+};
+
+const toCategoryList = (payload) => {
+  if (!Array.isArray(payload)) return [];
+  return payload.map((item) => toCategorySlug(item)).filter(Boolean);
+};
+
 const buildProductsQuery = (params = {}) => {
   const search = new URLSearchParams();
   if (params.limit) search.set("limit", String(params.limit));
   if (params.skip) search.set("skip", String(params.skip));
-  if (params.category && params.category !== "All")
-    search.set("category", normalizeCategory(params.category));
-  if (params.search) search.set("q", String(params.search));
+  const category = getCategorySlug(params.category);
+  if (category && category !== "all") search.set("category", category);
+  if (params.search) search.set("q", String(params.search).trim());
   if (params.sortBy && ["rating", "title"].includes(params.sortBy)) {
     search.set("sortBy", params.sortBy);
     search.set("order", params.order || "asc");
@@ -21,12 +33,12 @@ const buildProductsQuery = (params = {}) => {
 
 const applyLocalFilters = (products, params = {}) => {
   let list = [...products];
-  const category = params.category && normalizeCategory(params.category);
+  const category = getCategorySlug(params.category);
   if (category && category !== "all") {
-    list = list.filter((item) => slugify(item.category) === category);
+    list = list.filter((item) => getCategorySlug(item.category) === category);
   }
   if (params.search) {
-    const q = String(params.search).toLowerCase();
+    const q = String(params.search).trim().toLowerCase();
     list = list.filter(
       (item) =>
         item.title?.toLowerCase().includes(q) ||
@@ -93,9 +105,12 @@ export const ProductApi = createApi({
     getCategories: build.query({
       queryFn: async (_arg, _api, _extra, baseQuery) => {
         const result = await baseQuery("/products/category-list");
-        if (result.error) return { data: mockCategories };
-        const categories = Array.isArray(result.data) ? result.data : mockCategories;
-        return { data: [...new Set([...categories, ...mockCategories])].sort() };
+        if (result.error) {
+          return { data: [...new Set(toCategoryList(mockCategories))].sort() };
+        }
+        const categories = toCategoryList(result.data);
+        const merged = [...new Set([...categories, ...toCategoryList(mockCategories)])].sort();
+        return { data: merged.length ? merged : [...new Set(toCategoryList(mockCategories))].sort() };
       },
     }),
     getProduct: build.query({

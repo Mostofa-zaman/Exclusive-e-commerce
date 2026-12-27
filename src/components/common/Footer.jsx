@@ -122,14 +122,32 @@ const Footer = () => {
 
             <div className="flex items-center gap-3">
               <div className="relative w-14 h-14">
-                <Image src={footerQr} alt="Download app QR code" fill className="object-contain" />
+                <Image
+                  src={footerQr}
+                  alt="Download app QR code"
+                  fill
+                  sizes="56px"
+                  className="object-contain"
+                />
               </div>
               <div className="flex flex-col gap-2">
                 <div className="relative w-20 h-8">
-                  <Image src={playStore} alt="Get it on Google Play" fill className="object-contain" />
+                  <Image
+                    src={playStore}
+                    alt="Get it on Google Play"
+                    fill
+                    sizes="80px"
+                    className="object-contain"
+                  />
                 </div>
                 <div className="relative w-20 h-8">
-                  <Image src={appleStore} alt="Download on the App Store" fill className="object-contain" />
+                  <Image
+                    src={appleStore}
+                    alt="Download on the App Store"
+                    fill
+                    sizes="80px"
+                    className="object-contain"
+                  />
                 </div>
               </div>
             </div>
