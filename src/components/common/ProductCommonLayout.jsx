@@ -64,7 +64,7 @@ const ProductCommonLayout = ({
       },
       {
         breakpoint: 480,
-        settings: { slidesToShow: 1, slidesToScroll: 1, centerMode: true, centerPadding: "20px" },
+        settings: { slidesToShow: 1, slidesToScroll: 1, centerMode: false },
       },
     ],
   };
@@ -72,9 +72,9 @@ const ProductCommonLayout = ({
   const hasItems = Boolean(componentData?.length);
 
   return (
-    <section className="mt-12 md:mt-20 lg:mt-[100px] mb-10 md:mb-[60px]">
+    <section className="mt-12 mb-10 overflow-hidden md:mt-20 md:mb-[60px] lg:mt-[100px]">
       <Container>
-        <div className="flex flex-col gap-y-5 md:flex-row md:items-end md:justify-between mb-8 md:mb-10">
+          <div className="mb-8 flex min-w-0 flex-col gap-y-5 md:mb-10 md:flex-row md:items-end md:justify-between">
           <div className="flex flex-col sm:flex-row sm:items-end gap-5 lg:gap-x-[60px]">
             <Heading title={heading} description={description} />
             {timeStamp && <Timer timeofOffer={timeofOffer} />}
@@ -122,7 +122,7 @@ const ProductCommonLayout = ({
         ) : !hasItems ? (
           <EmptyState title="No products to show" />
         ) : (
-          <div className="slider-container">
+          <div className="slider-container min-w-0">
             <Slider ref={sliderRef} {...settings}>
               {componentData.map((item) => (
                 <div key={item.id || item.key} className="px-2 md:px-3 py-2">

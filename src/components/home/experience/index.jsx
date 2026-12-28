@@ -10,10 +10,10 @@ const Experience = () => {
   return (
     <section className="w-full">
       <Container>
-       <div className="flex flex-col lg:flex-row items-center bg-black rounded-xl overflow-hidden">
+       <div className="flex min-w-0 flex-col items-center overflow-hidden rounded-xl bg-black lg:flex-row">
 
   {/* LEFT CONTENT */}
-  <div className="w-full lg:w-1/2 px-5 sm:px-8 md:px-10 lg:px-12 py-10 md:py-14 lg:py-16">
+  <div className="w-full min-w-0 px-5 py-10 sm:px-8 md:px-10 md:py-14 lg:w-1/2 lg:px-12 lg:py-16">
 
     <h3 className="text-[#00FF66] text-sm md:text-base font-semibold font-popins">
       Categories
@@ -34,7 +34,7 @@ const Experience = () => {
   </div>
 
   {/* RIGHT IMAGE */}
-  <div className="w-full lg:w-1/2 flex justify-center items-center bg-black p-4 md:p-6 lg:p-10">
+  <div className="flex w-full min-w-0 items-center justify-center bg-black p-4 md:p-6 lg:w-1/2 lg:p-10">
 
     <Image
       src={exprerienceImag}

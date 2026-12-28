@@ -38,7 +38,7 @@ const NewArrival = () => {
               relative
               overflow-hidden
               rounded-md
-              min-h-[320px] sm:min-h-[420px] h-[635px]
+              h-[420px] sm:h-[500px] lg:h-[635px]
             "
           >
             <Image
@@ -91,8 +91,7 @@ const NewArrival = () => {
                 overflow-hidden
                 rounded-md
 
-                min-h-[250px]
-                sm:min-h-[320px]
+                min-h-[250px] sm:min-h-[320px]
               "
             >
               <Image
@@ -139,9 +138,7 @@ const NewArrival = () => {
                   overflow-hidden
                   rounded-md
 
-                  min-h-[180px]
-                  sm:min-h-[220px]
-                  md:min-h-[260px]
+                  min-h-[200px] sm:min-h-[220px] md:min-h-[260px]
                 "
               >
                 <Image
@@ -177,9 +174,7 @@ const NewArrival = () => {
                   overflow-hidden
                   rounded-md
 
-                  min-h-[180px]
-                  sm:min-h-[220px]
-                  md:min-h-[260px]
+                  min-h-[200px] sm:min-h-[220px] md:min-h-[260px]
                 "
               >
                 <Image

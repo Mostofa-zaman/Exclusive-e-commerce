@@ -53,19 +53,21 @@ const Timer = ({ isCircle = false, timeofOffer = 1 }) => {
   const labels = ["Days", "Hours", "Minutes", "Seconds"];
 
   return (
-    <div className="flex items-center gap-x-3 md:gap-x-5 pt-2 md:pt-12">
+    <div className="flex max-w-full items-center gap-x-1 pt-2 sm:gap-x-2 md:gap-x-5 md:pt-12">
       {labels.map((label, idx) => {
         const value = Object.values(time)[idx];
 
         return (
-          <div key={label} className="flex items-center gap-x-2 md:gap-x-3">
+          <div key={label} className="flex min-w-0 items-center gap-x-1 sm:gap-x-2 md:gap-x-3">
             <div
               className={`flex flex-col items-center justify-center ${
-                isCircle ? "w-[80px] h-[80px] bg-white rounded-full shadow" : ""
+                isCircle
+                  ? "h-14 w-14 rounded-full bg-white shadow sm:h-16 sm:w-16 md:h-20 md:w-20"
+                  : ""
               }`}
             >
-              <span className="text-[11px] font-medium">{label}</span>
-              <h1 className="text-[20px] md:text-[22px] font-bold leading-none">{value}</h1>
+              <span className="text-[9px] font-medium sm:text-[10px] md:text-[11px]">{label}</span>
+              <h1 className="text-base font-bold leading-none sm:text-lg md:text-[22px]">{value}</h1>
             </div>
 
             {label !== "Seconds" && (

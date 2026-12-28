@@ -36,11 +36,11 @@ const Banner = () => {
   };
 
   return (
-    <div className="pb-8 md:pb-0">
+    <div className="overflow-hidden pb-8 md:pb-0">
       <Container>
-        <div className="flex flex-col md:flex-row items-stretch">
+        <div className="flex min-w-0 flex-col items-stretch md:flex-row">
           {/* left part (Sidebar) */}
-          <div className="w-full md:w-[25%] lg:w-[20%] md:border-r-[1.5px] border-b-[1.5px] md:border-b-0 border-[#00000030] md:h-[517px]">
+          <div className="w-full min-w-0 border-b-[1.5px] border-[#00000030] md:h-[517px] md:w-[25%] md:border-b-0 md:border-r-[1.5px] lg:w-[20%]">
             <ul className="pt-4 md:pt-8 flex flex-row md:flex-col overflow-x-auto md:overflow-x-visible no-scrollbar">
               {visibleCategories.map((items, id) => (
                 <li
@@ -60,14 +60,14 @@ const Banner = () => {
           </div>
 
           {/* right part (Slider) */}
-          <div className="w-full md:w-[75%] lg:w-[80%] pt-6 md:pt-11 md:pl-5 relative">
+          <div className="relative w-full min-w-0 overflow-hidden pt-6 md:w-[75%] md:pl-5 md:pt-11 lg:w-[80%]">
             <Slider {...settings} className="custom-slider">
               {bannerSlides.map((imgSrc, idx) => (
                 <div key={idx} className="outline-none">
                   <Link
                     href="/product"
                     aria-label="Shop featured offers"
-                    className="block relative h-[200px] sm:h-[300px] md:h-[473px] w-full"
+                    className="relative block h-[200px] w-full sm:h-[300px] md:h-[473px]"
                   >
                     <Image
                       src={imgSrc}
@@ -79,7 +79,7 @@ const Banner = () => {
                           : "lazy"
                       }
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 75vw, 960px"
-                      className="rounded-md md:rounded-none"
+                      className="rounded-md object-cover md:rounded-none"
                     />
                   </Link>
                 </div>

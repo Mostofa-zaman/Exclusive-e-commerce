@@ -32,7 +32,7 @@ const CustomerService = () => {
   return (
     <section className="pb-16 md:pb-24 lg:pb-[140px]">
       <Container>
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-3 lg:gap-8">
           {services.map((item) => {
             const Icon = item.icon;
 
