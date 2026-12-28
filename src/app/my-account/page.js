@@ -96,8 +96,8 @@ const AccountContent = () => {
   }
 
   return (
-    <div className="bg-white">
-      <Container className="py-4 flex items-center justify-between gap-4 flex-wrap">
+    <div className="min-w-0 overflow-x-clip bg-white">
+      <Container className="flex flex-wrap items-center justify-between gap-4 py-4">
         <BreadCrumb />
         <p className="text-sm">
           Welcome! <span className="text-[#DB4444] font-medium">{user?.name}</span>
@@ -105,25 +105,25 @@ const AccountContent = () => {
       </Container>
 
       <Container className="pb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-10">
+        <div className="grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-[260px_1fr] lg:gap-10">
           <aside>
             <p className="font-medium mb-4">Manage My Account</p>
-            <nav className="space-y-2 text-sm pl-4">
+            <nav className="no-scrollbar flex gap-2 overflow-x-auto pb-1 text-sm lg:flex-col lg:gap-2 lg:overflow-visible lg:pl-4">
               <button
                 type="button"
                 onClick={() => router.replace("/my-account", { scroll: false })}
-                className={`cursor-pointer block text-left w-full ${activeTab === "profile" ? "text-[#DB4444]" : "text-gray-500 hover:text-black"}`}
+                className={`block shrink-0 cursor-pointer whitespace-nowrap rounded px-3 py-2 text-left lg:w-full lg:px-0 lg:py-0 ${activeTab === "profile" ? "text-[#DB4444]" : "text-gray-500 hover:text-black"}`}
               >
                 My Profile
               </button>
               <button
                 type="button"
                 onClick={() => router.replace("/my-account?tab=orders", { scroll: false })}
-                className={`cursor-pointer block text-left w-full ${activeTab === "orders" ? "text-[#DB4444]" : "text-gray-500 hover:text-black"}`}
+                className={`block shrink-0 cursor-pointer whitespace-nowrap rounded px-3 py-2 text-left lg:w-full lg:px-0 lg:py-0 ${activeTab === "orders" ? "text-[#DB4444]" : "text-gray-500 hover:text-black"}`}
               >
                 My Orders
               </button>
-              <Link href="/wishlist" className="block text-gray-500 hover:text-black">
+              <Link href="/wishlist" className="block shrink-0 whitespace-nowrap rounded px-3 py-2 text-gray-500 hover:text-black lg:px-0 lg:py-0">
                 My Wishlist
               </Link>
             </nav>
@@ -131,13 +131,13 @@ const AccountContent = () => {
             <button
               type="button"
               onClick={handleLogout}
-              className="mt-8 cursor-pointer text-sm text-gray-600 hover:text-[#DB4444]"
+              className="mt-4 cursor-pointer px-3 py-2 text-sm text-gray-600 hover:text-[#DB4444] lg:mt-8 lg:px-0"
             >
               Log out
             </button>
           </aside>
 
-          <section className="rounded shadow-sm border border-black/5 p-6 md:p-10">
+          <section className="min-w-0 rounded border border-black/5 p-4 shadow-sm sm:p-6 md:p-10">
             {activeTab === "profile" ? (
               <>
                 <h1 className="text-xl font-medium text-[#DB4444] mb-6">Edit Your Profile</h1>
@@ -188,18 +188,18 @@ const AccountContent = () => {
                     <p className="text-xs text-gray-500">Password changes are stored locally for demo purposes only.</p>
                   </div>
 
-                  <div className="flex items-center justify-end gap-4 flex-wrap">
+                  <div className="flex flex-col-reverse items-stretch justify-end gap-3 sm:flex-row sm:items-center sm:flex-wrap sm:gap-4">
                     <button
                       type="button"
                       onClick={() => reset()}
-                      className="cursor-pointer px-6 py-3 text-sm hover:text-[#DB4444]"
+                      className="w-full cursor-pointer px-6 py-3 text-sm hover:text-[#DB4444] sm:w-auto"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="cursor-pointer rounded bg-[#DB4444] px-10 py-3 text-sm font-medium text-white hover:bg-[#c23535] disabled:opacity-60"
+                      className="w-full cursor-pointer rounded bg-[#DB4444] px-10 py-3 text-sm font-medium text-white hover:bg-[#c23535] disabled:opacity-60 sm:w-auto"
                     >
                       {isSubmitting ? "Saving..." : "Save Changes"}
                     </button>
@@ -219,7 +219,7 @@ const AccountContent = () => {
                 ) : (
                   <div className="space-y-4">
                     {orders.map((order) => (
-                      <article key={order.id} className="rounded border border-black/10 p-5">
+                      <article key={order.id} className="min-w-0 rounded border border-black/10 p-4 sm:p-5">
                         <div className="flex flex-wrap items-start justify-between gap-3 border-b pb-4">
                           <div>
                             <p className="font-semibold">{order.id}</p>
@@ -236,8 +236,8 @@ const AccountContent = () => {
                         </div>
                         <ul className="mt-4 space-y-2">
                           {order.items?.map((item) => (
-                            <li key={item.key} className="flex items-center justify-between gap-4 text-sm">
-                              <span className="text-gray-700 truncate">
+                            <li key={item.key} className="flex min-w-0 items-center justify-between gap-4 text-sm">
+                              <span className="min-w-0 truncate text-gray-700">
                                 {item.title} <span className="text-gray-400">x{item.quantity}</span>
                               </span>
                               <span className="shrink-0 text-gray-600">{formatPrice((item.price || 0) * (item.quantity || 1))}</span>

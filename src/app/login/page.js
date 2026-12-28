@@ -48,9 +48,9 @@ export default function LoginPage() {
   };
 
   return (
-    <section className="py-10 lg:py-16">
+    <section className="overflow-x-clip py-10 lg:py-16">
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center min-h-[60vh]">
+        <div className="grid min-w-0 grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:min-h-[60vh]">
           <div className="hidden lg:block">
             <Image
               src={authImage}
@@ -60,8 +60,8 @@ export default function LoginPage() {
             />
           </div>
 
-          <div className="w-full max-w-md mx-auto lg:mx-0 lg:ml-auto">
-            <h1 className="text-3xl md:text-4xl font-medium font-inter text-black">Log in to Exclusive</h1>
+          <div className="w-full min-w-0 max-w-md mx-auto lg:mx-0 lg:ml-auto">
+            <h1 className="text-2xl font-medium font-inter text-black sm:text-3xl md:text-4xl">Log in to Exclusive</h1>
             <p className="mt-4 text-gray-600">Enter your details below</p>
 
             <form onSubmit={handleSubmit(onSubmit)} className="mt-10 space-y-8">
@@ -87,8 +87,8 @@ export default function LoginPage() {
                 {errors.password && <p className="mt-2 text-xs text-red-500">{errors.password.message}</p>}
               </div>
 
-              <div className="flex items-center justify-between gap-4 flex-wrap">
-                <Button type="submit" disabled={isSubmitting} className="!px-10">
+              <div className="flex flex-col items-stretch justify-between gap-4 sm:flex-row sm:items-center sm:flex-wrap">
+                <Button type="submit" disabled={isSubmitting} className="!w-full !px-10 sm:!w-auto">
                   {isSubmitting ? "Logging in..." : "Log In"}
                 </Button>
                 <button

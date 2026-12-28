@@ -59,9 +59,9 @@ export default function SignupPage() {
   };
 
   return (
-    <section className="py-10 lg:py-16">
+    <section className="overflow-x-clip py-10 lg:py-16">
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center min-h-[60vh]">
+        <div className="grid min-w-0 grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:min-h-[60vh]">
           <div className="hidden lg:block">
             <Image
               src={authImage}
@@ -71,8 +71,8 @@ export default function SignupPage() {
             />
           </div>
 
-          <div className="w-full max-w-md mx-auto lg:mx-0 lg:ml-auto">
-            <h1 className="text-3xl md:text-4xl font-medium font-inter text-black">Create an account</h1>
+          <div className="w-full min-w-0 max-w-md mx-auto lg:mx-0 lg:ml-auto">
+            <h1 className="text-2xl font-medium font-inter text-black sm:text-3xl md:text-4xl">Create an account</h1>
             <p className="mt-4 text-gray-600">Enter your details below</p>
 
             <form onSubmit={handleSubmit(onSubmit)} className="mt-10 space-y-8">
