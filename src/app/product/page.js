@@ -41,7 +41,7 @@ const ShopContent = ({ initialCategory, initialSearch }) => {
       <Container>
         <BreadCrumb />
 
-        <div className="flex flex-col lg:flex-row justify-between gap-8">
+        <div className="flex min-w-0 flex-col justify-between gap-8 lg:flex-row">
           <CategorySidebar
             categoryData={categories}
             error={error}

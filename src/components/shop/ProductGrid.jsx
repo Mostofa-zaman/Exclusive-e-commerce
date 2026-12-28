@@ -44,7 +44,7 @@ const ProductGrid = ({
   );
 
   return (
-    <div className="w-full lg:w-[78%]">
+    <div className="w-full min-w-0 lg:w-[78%]">
       <FilterBar
         filters={filters}
         onChange={onFiltersChange}
@@ -72,7 +72,7 @@ const ProductGrid = ({
           onAction={onResetFilters}
         />
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 lg:gap-8">
+        <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2 md:gap-6 lg:grid-cols-3 lg:gap-8">
           {currentProducts.map((item) => (
             <ProductCard key={item.id} itemData={item} />
           ))}

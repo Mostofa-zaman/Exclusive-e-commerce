@@ -140,9 +140,9 @@ const ProductDetails = () => {
       </Container>
 
       <Container className="py-6 md:py-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
+        <div className="grid min-w-0 grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
           {/* GALLERY */}
-          <div>
+          <div className="min-w-0">
             <div
               className="overflow-hidden rounded-lg bg-[#F5F5F5] cursor-zoom-in aspect-square flex items-center justify-center p-6"
               onMouseMove={handleMouseMove}
@@ -152,7 +152,7 @@ const ProductDetails = () => {
                 <img
                   src={activeImage}
                   alt={product.title}
-                  className="max-h-full max-w-full object-contain transition-transform duration-200 ease-in-out"
+                  className="h-full w-full object-contain transition-transform duration-200 ease-in-out"
                   style={zoomStyle}
                 />
               ) : (
@@ -184,7 +184,7 @@ const ProductDetails = () => {
           </div>
 
           {/* DETAILS */}
-          <div>
+          <div className="min-w-0">
             <div className="flex items-start justify-between gap-4">
               <h1 className="text-2xl sm:text-3xl font-semibold font-inter leading-tight">
                 {product.title}
@@ -249,7 +249,7 @@ const ProductDetails = () => {
               {product.colors?.length > 0 && (
                 <div>
                   <p className="mb-2 text-sm font-medium">Color</p>
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-2">
                     {product.colors.map((color) => (
                       <button
                         key={color}
@@ -291,8 +291,8 @@ const ProductDetails = () => {
               )}
 
               {/* QUANTITY + ACTIONS */}
-              <div className="flex flex-wrap items-center gap-4">
-                <div className="flex items-center rounded border border-black/20">
+              <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+                <div className="flex w-fit items-center rounded border border-black/20">
                   <button
                     type="button"
                     aria-label="Decrease quantity"
@@ -315,14 +315,14 @@ const ProductDetails = () => {
                 <Button
                   disabled={outOfStock}
                   onClick={() => handleAddToCart(false)}
-                  className="!px-8"
+                  className="!w-full !px-8 sm:!w-auto"
                 >
                   Add To Cart
                 </Button>
                 <Button
                   disabled={outOfStock}
                   onClick={() => handleAddToCart(true)}
-                  className="!px-8 !bg-black hover:!bg-gray-800"
+                  className="!w-full !px-8 !bg-black hover:!bg-gray-800 sm:!w-auto"
                 >
                   Buy Now
                 </Button>
@@ -362,13 +362,13 @@ const ProductDetails = () => {
 
         {/* DESCRIPTION / SPECS / REVIEWS */}
         <div className="mt-16 border-t border-black/10 pt-8">
-          <div className="flex gap-2 border-b border-black/10">
+          <div className="no-scrollbar flex gap-2 overflow-x-auto border-b border-black/10">
             {["description", "specifications", "reviews"].map((tab) => (
               <button
                 key={tab}
                 type="button"
                 onClick={() => setActiveTab(tab)}
-                className={`cursor-pointer px-5 py-3 text-sm font-medium capitalize border-b-2 transition ${
+                className={`shrink-0 cursor-pointer whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium capitalize transition sm:px-5 ${
                   activeTab === tab
                     ? "border-[#DB4444] text-[#DB4444]"
                     : "border-transparent text-gray-600 hover:text-black"
@@ -435,7 +435,7 @@ const ProductDetails = () => {
                 View All
               </Link>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {relatedProducts.map((item) => (
                 <ProductCard key={item.id} itemData={item} />
               ))}

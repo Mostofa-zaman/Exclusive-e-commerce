@@ -9,7 +9,7 @@ const FilterBar = ({ filters, onChange, onReset, resultCount }) => {
   const update = (key, value) => onChange({ ...filters, [key]: value });
 
   return (
-    <div className="mb-6 rounded-lg border border-black/10 bg-white p-4 shadow-sm">
+    <div className="mb-6 min-w-0 rounded-lg border border-black/10 bg-white p-4 shadow-sm">
       <div className="mb-4 flex items-center justify-between gap-3">
         <p className="text-sm text-gray-600">
           Showing <span className="font-semibold text-black">{resultCount}</span> products
@@ -23,7 +23,7 @@ const FilterBar = ({ filters, onChange, onReset, resultCount }) => {
         </button>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+      <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <input
           type="search"
           value={filters.search}

@@ -34,7 +34,7 @@ const CategorySidebar = ({
   const selectedSlug = normalizeCategory(selectedCategory) || "all";
 
   return (
-    <aside className="w-full lg:w-[20%] shrink-0">
+    <aside className="w-full shrink-0 min-w-0 lg:w-[20%]">
       <h2 className="text-lg md:text-xl font-bold font-poppins pt-2 lg:pt-6">
         Shop by Category
       </h2>
@@ -48,7 +48,7 @@ const CategorySidebar = ({
             ))}
         </ul>
       ) : (
-        <ul className="pt-4 lg:pt-6 flex flex-row lg:flex-col gap-1 overflow-x-auto lg:overflow-x-visible no-scrollbar">
+        <ul className="flex min-w-0 flex-row gap-1 overflow-x-auto pt-4 lg:flex-col lg:overflow-x-visible lg:pt-6 no-scrollbar">
           {options.map((category) => {
             const active = selectedSlug === category.slug;
             return (
