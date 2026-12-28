@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { allIcon } from "@/helpers/IconProvider";
@@ -40,7 +40,7 @@ const SearchBox = ({ onNavigate }) => {
   };
 
   return (
-    <div className="relative w-full md:w-[180px] lg:w-[260px]">
+    <div className="relative w-full lg:w-[180px] xl:w-[260px]">
       <form onSubmit={submit} role="search">
         <input
           type="search"
@@ -111,6 +111,7 @@ const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const menuButtonRef = useRef(null);
 
   const cartCount = useAppSelector(selectCartCount);
   const wishlistCount = useAppSelector(selectWishlistItems).length;
@@ -125,16 +126,29 @@ const Navbar = () => {
     toast("You have been logged out.", "info");
   };
 
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key !== "Escape" || (!menuOpen && !userMenuOpen)) return;
+      const shouldReturnFocus = menuOpen;
+      setMenuOpen(false);
+      setUserMenuOpen(false);
+      if (shouldReturnFocus) menuButtonRef.current?.focus();
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen, userMenuOpen]);
+
   return (
     <>
-      <nav className="border-b bg-white relative z-40">
+      <nav className="relative z-40 overflow-x-clip border-b bg-white">
         <Container>
-          <div className="flex items-center justify-between py-4 gap-4">
-            <Link href="/" className="text-lg sm:text-xl font-bold hover:text-[#DB4444]">
+          <div className="flex min-w-0 items-center justify-between gap-3 py-4 sm:gap-4">
+            <Link href="/" className="shrink-0 text-lg font-bold hover:text-[#DB4444] sm:text-xl">
               Exclusive
             </Link>
 
-            <ul className="hidden md:flex items-center gap-x-8 lg:gap-x-12">
+            <ul className="hidden lg:flex items-center gap-x-6 xl:gap-x-12">
               {menuItems.map((item) => (
                 <li key={item.id}>
                   <Link
@@ -147,15 +161,15 @@ const Navbar = () => {
               ))}
             </ul>
 
-            <div className="hidden md:flex items-center gap-x-5 lg:gap-x-7">
+            <div className="hidden lg:flex items-center gap-x-4 xl:gap-x-7">
               <SearchBox />
 
-              <ul className="flex gap-x-2 lg:gap-x-4 items-center">
+              <ul className="flex items-center gap-x-2 xl:gap-x-4">
                 <li className="relative">
                   <Link
                     href="/wishlist"
                     aria-label="Wishlist"
-                    className="relative p-2 lg:p-3 rounded-full hover:bg-gray-100 transition text-lg flex items-center justify-center"
+                    className="relative flex items-center justify-center rounded-full p-2 text-lg transition hover:bg-gray-100 xl:p-3"
                   >
                     {allIcon.navIcon[0].icon}
                     <Badge count={wishlistCount} />
@@ -167,7 +181,7 @@ const Navbar = () => {
                     type="button"
                     aria-label="Open cart"
                     onClick={() => setCartOpen(true)}
-                    className="relative cursor-pointer p-2 lg:p-3 rounded-full hover:bg-gray-100 transition text-lg flex items-center justify-center"
+                    className="relative flex cursor-pointer items-center justify-center rounded-full p-2 text-lg transition hover:bg-gray-100 xl:p-3"
                   >
                     {allIcon.navIcon[1].icon}
                     <Badge count={cartCount} />
@@ -179,7 +193,7 @@ const Navbar = () => {
                     type="button"
                     aria-label="Account menu"
                     onClick={() => setUserMenuOpen((open) => !open)}
-                    className="relative cursor-pointer p-2 lg:p-3 rounded-full hover:bg-gray-100 transition text-lg flex items-center justify-center"
+                    className="relative flex cursor-pointer items-center justify-center rounded-full p-2 text-lg transition hover:bg-gray-100 xl:p-3"
                   >
                     {allIcon.navIcon[2].icon}
                   </button>
@@ -239,23 +253,29 @@ const Navbar = () => {
 
             <button
               type="button"
-              aria-label="Toggle menu"
-              onClick={() => setMenuOpen((open) => !open)}
-              className="md:hidden text-2xl cursor-pointer"
+              ref={menuButtonRef}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-controls="mobile-navigation"
+              aria-expanded={menuOpen}
+              onClick={() => {
+                setMenuOpen((open) => !open);
+                setUserMenuOpen(false);
+              }}
+              className="cursor-pointer rounded p-2 text-2xl transition hover:bg-gray-100 lg:hidden"
             >
               {menuOpen ? "✕" : "☰"}
             </button>
           </div>
 
           {menuOpen && (
-            <div className="md:hidden pb-4 space-y-4">
+            <div id="mobile-navigation" className="space-y-4 border-t pb-4 pt-3 lg:hidden">
               <ul className="flex flex-col gap-1">
                 {menuItems.map((item) => (
                   <li key={item.id}>
                     <Link
                       href={item.path}
                       onClick={() => setMenuOpen(false)}
-                      className="block py-2 text-sm border-b"
+                      className="block border-b py-3 text-sm"
                     >
                       {item.name}
                     </Link>
@@ -265,13 +285,13 @@ const Navbar = () => {
 
               <SearchBox onNavigate={() => setMenuOpen(false)} />
 
-              <ul className="flex gap-3 items-center justify-start">
+              <ul className="flex items-center justify-start gap-3">
                 <li className="relative">
                   <Link
                     href="/wishlist"
                     aria-label="Wishlist"
                     onClick={() => setMenuOpen(false)}
-                    className="relative p-3 rounded-full hover:bg-gray-100 text-xl"
+                    className="relative inline-flex rounded-full p-3 text-xl hover:bg-gray-100"
                   >
                     {allIcon.navIcon[0].icon}
                     <Badge count={wishlistCount} />
@@ -285,7 +305,7 @@ const Navbar = () => {
                       setMenuOpen(false);
                       setCartOpen(true);
                     }}
-                    className="relative cursor-pointer p-3 rounded-full hover:bg-gray-100 text-xl"
+                    className="relative cursor-pointer rounded-full p-3 text-xl hover:bg-gray-100"
                   >
                     {allIcon.navIcon[1].icon}
                     <Badge count={cartCount} />
@@ -296,7 +316,7 @@ const Navbar = () => {
                     href={isAuthenticated ? "/my-account" : "/login"}
                     aria-label="Account"
                     onClick={() => setMenuOpen(false)}
-                    className="p-3 rounded-full hover:bg-gray-100 text-xl inline-flex"
+                    className="inline-flex rounded-full p-3 text-xl hover:bg-gray-100"
                   >
                     {allIcon.navIcon[2].icon}
                   </Link>

@@ -4,12 +4,12 @@ import Link from "next/link";
 
 const Header = () => {
   return (
-    <header className="w-full bg-black py-2 sm:py-3">
+    <header className="w-full overflow-x-clip bg-black py-2 sm:py-3">
       <Container>
-        <div className="flex flex-col lg:flex-row items-center justify-center gap-1 lg:gap-2 text-center px-3">
+        <div className="flex flex-col items-center justify-center gap-1 px-1 text-center sm:flex-row sm:gap-2 sm:px-3">
           
           {/* OFFER TEXT */}
-          <p className="text-white font-normal leading-relaxed
+          <p className="min-w-0 text-white font-normal leading-relaxed
             text-[10px]
             xs:text-[11px]
             sm:text-[12px]
