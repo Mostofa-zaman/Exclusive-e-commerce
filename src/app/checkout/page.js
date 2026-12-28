@@ -128,13 +128,13 @@ const CheckoutPage = () => {
   if (!hydrated) return null;
 
   return (
-    <div className="bg-white">
+    <div className="min-w-0 overflow-x-clip bg-white">
       <Container className="py-4">
         <BreadCrumb />
       </Container>
 
       <Container className="pb-20">
-        <h1 className="text-3xl font-medium font-inter mb-10">Billing Details</h1>
+        <h1 className="mb-8 text-2xl font-medium font-inter sm:mb-10 sm:text-3xl">Billing Details</h1>
 
         {items.length === 0 ? (
           <EmptyState
@@ -144,7 +144,7 @@ const CheckoutPage = () => {
             actionHref="/product"
           />
         ) : (
-          <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+          <form onSubmit={handleSubmit(onSubmit)} className="grid min-w-0 grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-20">
             <div className="space-y-6">
               <div>
                 <label className={labelClass}>Full Name<span className="text-[#DB4444]">*</span></label>
@@ -192,15 +192,15 @@ const CheckoutPage = () => {
               </label>
             </div>
 
-            <div className="space-y-6 lg:pt-4">
+            <div className="min-w-0 space-y-6 lg:pt-4">
               <div className="space-y-4">
                 {items.map((item) => (
-                  <div key={item.key} className="flex items-center justify-between gap-4 text-sm">
+                  <div key={item.key} className="flex min-w-0 items-center justify-between gap-3 text-sm sm:gap-4">
                     <div className="flex items-center gap-4 min-w-0">
                       <div className="h-14 w-14 shrink-0 bg-[#F5F5F5] rounded p-1">
                         <img src={item.thumbnail} alt={item.title} className="h-full w-full object-contain" />
                       </div>
-                      <span className="truncate">
+                      <span className="min-w-0 truncate">
                         {item.title} <span className="text-gray-500">x{item.quantity}</span>
                       </span>
                     </div>
@@ -262,7 +262,7 @@ const CheckoutPage = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="cursor-pointer w-full sm:w-auto rounded bg-[#DB4444] px-12 py-4 text-sm font-medium text-white hover:bg-[#c23535] disabled:opacity-60"
+                className="w-full cursor-pointer rounded bg-[#DB4444] px-8 py-4 text-sm font-medium text-white hover:bg-[#c23535] disabled:opacity-60 sm:w-auto sm:px-12"
               >
                 {isSubmitting ? "Placing Order..." : "Place Order"}
               </button>

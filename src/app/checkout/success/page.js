@@ -36,7 +36,7 @@ const SuccessContent = () => {
   }, [orderData, orderId]);
 
   return (
-    <Container className="py-16 md:py-24">
+    <Container className="min-w-0 py-16 md:py-24">
       <div className="mx-auto max-w-2xl text-center">
         <IoCheckmarkCircle className="mx-auto text-6xl text-green-600" />
         <p className="mt-4 text-sm font-medium uppercase tracking-[0.2em] text-[#DB4444]">
@@ -49,7 +49,7 @@ const SuccessContent = () => {
           We&apos;ve received your order and are getting it ready. A confirmation email would be sent in a real store.
         </p>
 
-        <div className="mt-8 rounded-lg border border-black/10 bg-[#FAFAFA] p-6 text-left">
+        <div className="mt-8 min-w-0 rounded-lg border border-black/10 bg-[#FAFAFA] p-4 text-left sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
             <div>
               <p className="text-xs text-gray-500">Order number</p>
@@ -66,8 +66,8 @@ const SuccessContent = () => {
           {order?.items?.length ? (
             <ul className="mt-4 space-y-3">
               {order.items.map((item) => (
-                <li key={item.key} className="flex items-center justify-between gap-4 text-sm">
-                  <span className="text-gray-700 truncate">
+                <li key={item.key} className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 text-sm">
+                  <span className="min-w-0 truncate text-gray-700">
                     {item.title} <span className="text-gray-400">x{item.quantity}</span>
                   </span>
                   <span className="shrink-0">{formatPrice(item.price * item.quantity)}</span>

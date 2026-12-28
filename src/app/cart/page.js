@@ -37,13 +37,13 @@ const CartPage = () => {
   };
 
   return (
-    <div className="bg-white">
+    <div className="min-w-0 overflow-x-clip bg-white">
       <Container className="py-4">
         <BreadCrumb />
       </Container>
 
       <Container className="pb-20">
-        <h1 className="text-2xl font-semibold font-inter mb-8">Cart</h1>
+        <h1 className="mb-8 text-2xl font-semibold font-inter">Cart</h1>
 
         {items.length === 0 ? (
           <EmptyState
@@ -67,14 +67,14 @@ const CartPage = () => {
                 return (
                   <div
                     key={item.key}
-                    className="grid grid-cols-1 md:grid-cols-[2fr_1fr_1fr_1fr] gap-4 items-center rounded border bg-white px-4 md:px-6 py-4 shadow-sm"
+                    className="grid min-w-0 grid-cols-1 items-center gap-4 rounded border bg-white px-4 py-4 shadow-sm md:grid-cols-[2fr_1fr_1fr_1fr] md:px-6"
                   >
                     <div className="flex items-center gap-4 min-w-0">
                       <button
                         type="button"
                         aria-label={`Remove ${item.title}`}
                         onClick={() => dispatch(removeFromCart(item.key))}
-                        className="cursor-pointer text-gray-400 hover:text-[#DB4444] shrink-0"
+                        className="shrink-0 cursor-pointer rounded p-2 text-gray-400 hover:bg-gray-100 hover:text-[#DB4444]"
                       >
                         <IoTrashOutline className="text-lg" />
                       </button>
@@ -112,7 +112,7 @@ const CartPage = () => {
                           onClick={() =>
                             dispatch(updateQuantity({ key: item.key, quantity: item.quantity - 1 }))
                           }
-                          className="cursor-pointer px-3 py-2 hover:bg-gray-100"
+                          className="min-h-11 min-w-11 cursor-pointer px-3 py-2 hover:bg-gray-100"
                         >
                           −
                         </button>
@@ -123,7 +123,7 @@ const CartPage = () => {
                           onClick={() =>
                             dispatch(updateQuantity({ key: item.key, quantity: item.quantity + 1 }))
                           }
-                          className="cursor-pointer px-3 py-2 hover:bg-gray-100"
+                          className="min-h-11 min-w-11 cursor-pointer px-3 py-2 hover:bg-gray-100"
                         >
                           +
                         </button>
@@ -141,17 +141,17 @@ const CartPage = () => {
               })}
             </div>
 
-            <div className="mt-6 flex flex-col sm:flex-row gap-4 justify-between">
+            <div className="mt-6 flex flex-col justify-between gap-4 sm:flex-row">
               <Link
                 href="/product"
-                className="inline-flex items-center justify-center rounded border border-black/30 px-8 py-3 text-sm font-medium hover:bg-gray-50"
+                className="inline-flex w-full items-center justify-center rounded border border-black/30 px-8 py-3 text-sm font-medium hover:bg-gray-50 sm:w-auto"
               >
                 Return To Shop
               </Link>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-              <form onSubmit={handleApplyCoupon} className="flex flex-col sm:flex-row gap-4">
+            <div className="mt-10 grid min-w-0 grid-cols-1 items-start gap-8 lg:grid-cols-2">
+              <form onSubmit={handleApplyCoupon} className="flex min-w-0 flex-col gap-4 sm:flex-row">
                 <div className="flex-1">
                   <input
                     type="text"
@@ -167,13 +167,13 @@ const CartPage = () => {
                 </div>
                 <button
                   type="submit"
-                  className="cursor-pointer rounded bg-[#DB4444] px-8 py-3 text-sm font-medium text-white hover:bg-[#c23535] self-start"
+                  className="w-full cursor-pointer rounded bg-[#DB4444] px-8 py-3 text-sm font-medium text-white hover:bg-[#c23535] sm:w-auto sm:self-start"
                 >
                   Apply Coupon
                 </button>
               </form>
 
-              <div className="rounded border border-black/30 p-6 max-w-md lg:ml-auto w-full">
+              <div className="w-full max-w-md rounded border border-black/30 p-6 lg:ml-auto">
                 <h2 className="text-lg font-medium mb-4">Cart Total</h2>
                 <div className="space-y-3 text-sm">
                   <div className="flex justify-between border-b pb-3">
@@ -198,7 +198,7 @@ const CartPage = () => {
                 <div className="mt-6 flex justify-center">
                   <Link
                     href="/checkout"
-                    className="inline-flex items-center justify-center rounded bg-[#DB4444] px-10 py-3 text-sm font-medium text-white hover:bg-[#c23535]"
+                    className="inline-flex w-full items-center justify-center rounded bg-[#DB4444] px-10 py-3 text-sm font-medium text-white hover:bg-[#c23535] sm:w-auto"
                   >
                     Proceed to checkout
                   </Link>
