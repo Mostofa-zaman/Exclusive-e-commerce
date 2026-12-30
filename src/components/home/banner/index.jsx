@@ -67,7 +67,7 @@ const Banner = () => {
                   <Link
                     href="/product"
                     aria-label="Shop featured offers"
-                    className="relative block h-[200px] w-full sm:h-[300px] md:h-[473px]"
+                    className="relative block aspect-[16/9] w-full min-h-[180px] sm:min-h-0 md:aspect-auto md:h-[473px]"
                   >
                     <Image
                       src={imgSrc}

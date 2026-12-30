@@ -38,7 +38,7 @@ const NewArrival = () => {
               relative
               overflow-hidden
               rounded-md
-              h-[420px] sm:h-[500px] lg:h-[635px]
+              aspect-[4/5] sm:aspect-auto sm:h-[500px] lg:h-[635px]
             "
           >
             <Image
@@ -91,7 +91,7 @@ const NewArrival = () => {
                 overflow-hidden
                 rounded-md
 
-                min-h-[250px] sm:min-h-[320px]
+                aspect-[16/10] sm:aspect-auto sm:min-h-[320px]
               "
             >
               <Image
@@ -127,12 +127,12 @@ const NewArrival = () => {
             </div>
 
             {/* BOTTOM 2 CARDS */}
-            <div className="flex gap-4 md:gap-5 lg:gap-6">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 lg:gap-6">
 
               {/* SPEAKER */}
               <div
                 className="
-                  w-1/2
+                  w-full
                   bg-black
                   relative
                   overflow-hidden
@@ -168,7 +168,7 @@ const NewArrival = () => {
               {/* PERFUME */}
               <div
                 className="
-                  w-1/2
+                  w-full
                   bg-black
                   relative
                   overflow-hidden
