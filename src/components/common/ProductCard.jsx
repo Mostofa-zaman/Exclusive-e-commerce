@@ -50,7 +50,7 @@ const ProductCard = ({ itemData }) => {
   return (
     <div className="group w-full min-w-0 overflow-hidden rounded-lg bg-white p-2 shadow-sm transition-all duration-300 hover:shadow-xl md:p-3">
       {/* IMAGE SECTION */}
-      <div className="relative flex min-h-[220px] items-center justify-center overflow-hidden rounded-[4px] bg-[#F5F5F5] px-4 py-8 md:min-h-[300px] md:py-[55px]">
+      <div className="relative flex aspect-square min-h-0 items-center justify-center overflow-hidden rounded-[4px] bg-[#F5F5F5] px-3 py-5 sm:px-4 sm:py-8 md:aspect-auto md:min-h-[300px] md:py-[55px]">
         {itemData.discountPercentage > 0 && (
           <div className="px-2 md:px-3 py-1 bg-[#DB4444] text-white absolute rounded-[4px] top-3 left-3 text-xs md:text-sm">
             -{Math.round(itemData.discountPercentage)}%
@@ -92,7 +92,7 @@ const ProductCard = ({ itemData }) => {
             <img
               src={itemData.thumbnail || gammingImage}
               alt={itemData.title || "product"}
-              className="w-full max-w-[140px] md:max-w-[190px] h-auto max-h-[180px] object-contain transition-transform duration-300 group-hover:scale-105"
+              className="h-auto max-h-[150px] w-full max-w-[140px] object-contain transition-transform duration-300 group-hover:scale-105 sm:max-h-[180px] md:max-w-[190px]"
             />
           </figure>
         </Link>

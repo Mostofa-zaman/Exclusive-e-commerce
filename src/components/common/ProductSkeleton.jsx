@@ -15,7 +15,7 @@ const ProductSkeleton = () => {
 
           {/* Product Image Skeleton */}
           <div className="flex justify-between mt-4">
-            <div className="w-[192px] h-[152px] bg-gray-300 rounded m-auto"></div>
+            <div className="mx-auto aspect-square h-auto w-full max-w-[192px] rounded bg-gray-300"></div>
             <span className="w-[35px] h-[35px] flex justify-center items-center rounded-full bg-gray-300 mt-2"></span>
           </div>
 

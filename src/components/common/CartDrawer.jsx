@@ -46,7 +46,7 @@ const CartDrawer = ({ open, onClose }) => {
         aria-label="Shopping cart"
         className="relative z-10 flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
       >
-        <div className="flex items-center justify-between border-b px-5 py-4">
+        <div className="flex items-center justify-between gap-3 border-b px-4 py-4 sm:px-5">
           <h2 className="text-lg font-semibold font-popins">
             Your Cart ({items.reduce((sum, i) => sum + i.quantity, 0)})
           </h2>
@@ -54,13 +54,13 @@ const CartDrawer = ({ open, onClose }) => {
             type="button"
             aria-label="Close cart"
             onClick={onClose}
-            className="cursor-pointer rounded-full p-2 hover:bg-gray-100"
+            className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-full p-2 hover:bg-gray-100"
           >
             <IoClose className="text-xl" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4">
+        <div className="flex-1 space-y-4 overflow-y-auto px-4 py-4 sm:px-5">
           {items.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center gap-4">
               <p className="text-gray-600">Your cart is empty.</p>
@@ -103,7 +103,7 @@ const CartDrawer = ({ open, onClose }) => {
                             })
                           )
                         }
-                        className="cursor-pointer px-2.5 py-1 hover:bg-gray-100"
+                        className="min-h-11 min-w-11 cursor-pointer px-2.5 py-1 hover:bg-gray-100"
                       >
                         −
                       </button>
@@ -119,7 +119,7 @@ const CartDrawer = ({ open, onClose }) => {
                             })
                           )
                         }
-                        className="cursor-pointer px-2.5 py-1 hover:bg-gray-100"
+                        className="min-h-11 min-w-11 cursor-pointer px-2.5 py-1 hover:bg-gray-100"
                       >
                         +
                       </button>
@@ -128,7 +128,7 @@ const CartDrawer = ({ open, onClose }) => {
                       type="button"
                       aria-label={`Remove ${item.title}`}
                       onClick={() => dispatch(removeFromCart(item.key))}
-                      className="cursor-pointer text-gray-400 hover:text-[#DB4444]"
+                      className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center text-gray-400 hover:text-[#DB4444]"
                     >
                       <IoTrashOutline className="text-lg" />
                     </button>
@@ -140,7 +140,7 @@ const CartDrawer = ({ open, onClose }) => {
         </div>
 
         {items.length > 0 && (
-          <div className="border-t px-5 py-4 space-y-3">
+          <div className="space-y-3 border-t px-4 py-4 sm:px-5">
             <div className="flex items-center justify-between text-base font-semibold">
               <span>Subtotal</span>
               <span>{formatPrice(subtotal)}</span>

@@ -40,7 +40,7 @@ const SearchBox = ({ onNavigate }) => {
   };
 
   return (
-    <div className="relative w-full lg:w-[180px] xl:w-[260px]">
+    <div className="relative w-full min-w-0 lg:w-[180px] xl:w-[260px]">
       <form onSubmit={submit} role="search">
         <input
           type="search"
@@ -53,12 +53,12 @@ const SearchBox = ({ onNavigate }) => {
           onBlur={() => setTimeout(() => setShowSuggestions(false), 150)}
           placeholder="Search products..."
           aria-label="Search products"
-          className="w-full py-2 pl-4 pr-10 border rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-[#DB4444]"
+          className="min-h-11 w-full py-2 pl-4 pr-11 border rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-[#DB4444]"
         />
         <button
           type="submit"
           aria-label="Submit search"
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-600 hover:text-[#DB4444] cursor-pointer"
+          className="absolute right-2 top-1/2 flex min-h-9 min-w-9 -translate-y-1/2 items-center justify-center text-gray-600 hover:text-[#DB4444] cursor-pointer"
         >
           {allIcon.searchIcon}
         </button>
@@ -261,7 +261,7 @@ const Navbar = () => {
                 setMenuOpen((open) => !open);
                 setUserMenuOpen(false);
               }}
-              className="cursor-pointer rounded p-2 text-2xl transition hover:bg-gray-100 lg:hidden"
+              className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded p-2 text-2xl transition hover:bg-gray-100 lg:hidden"
             >
               {menuOpen ? "✕" : "☰"}
             </button>
@@ -275,7 +275,7 @@ const Navbar = () => {
                     <Link
                       href={item.path}
                       onClick={() => setMenuOpen(false)}
-                      className="block border-b py-3 text-sm"
+                      className="block min-h-11 border-b py-3 text-sm"
                     >
                       {item.name}
                     </Link>
@@ -291,7 +291,7 @@ const Navbar = () => {
                     href="/wishlist"
                     aria-label="Wishlist"
                     onClick={() => setMenuOpen(false)}
-                    className="relative inline-flex rounded-full p-3 text-xl hover:bg-gray-100"
+                    className="relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-full p-3 text-xl hover:bg-gray-100"
                   >
                     {allIcon.navIcon[0].icon}
                     <Badge count={wishlistCount} />
@@ -305,7 +305,7 @@ const Navbar = () => {
                       setMenuOpen(false);
                       setCartOpen(true);
                     }}
-                    className="relative cursor-pointer rounded-full p-3 text-xl hover:bg-gray-100"
+                    className="relative flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-full p-3 text-xl hover:bg-gray-100"
                   >
                     {allIcon.navIcon[1].icon}
                     <Badge count={cartCount} />
@@ -316,7 +316,7 @@ const Navbar = () => {
                     href={isAuthenticated ? "/my-account" : "/login"}
                     aria-label="Account"
                     onClick={() => setMenuOpen(false)}
-                    className="inline-flex rounded-full p-3 text-xl hover:bg-gray-100"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full p-3 text-xl hover:bg-gray-100"
                   >
                     {allIcon.navIcon[2].icon}
                   </Link>
