@@ -9,15 +9,15 @@ import allImages from "@/helpers/imageProvider";
 
 const AboutBanner = () => {
   return (
-    <section className="mb-20 lg:mb-[140px]">
+    <section className="mb-20 min-w-0 overflow-hidden lg:mb-[140px]">
       <Container>
         <BreadCrumb />
 
-        <div className="mt-10 flex flex-col-reverse items-center gap-12 lg:flex-row lg:justify-between lg:gap-20">
+        <div className="mt-10 flex min-w-0 flex-col-reverse items-center gap-10 lg:flex-row lg:justify-between lg:gap-20">
           
           {/* Content Section */}
-          <div className="w-full lg:w-1/2">
-            <h1 className="mb-8 font-inter text-4xl font-semibold leading-tight md:text-5xl lg:text-[54px]">
+          <div className="w-full min-w-0 lg:w-1/2">
+            <h1 className="mb-8 font-inter text-3xl font-semibold leading-tight sm:text-4xl md:text-5xl lg:text-[54px]">
               Our Story
             </h1>
 
@@ -41,7 +41,7 @@ const AboutBanner = () => {
           </div>
 
           {/* Image Section */}
-          <div className="w-full lg:w-1/2">
+          <div className="w-full min-w-0 lg:w-1/2">
             <div className="flex justify-center lg:justify-end">
               <Image
                 src={allImages.aboutimg}

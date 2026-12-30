@@ -9,13 +9,13 @@ export const metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="bg-white">
+    <div className="min-w-0 overflow-x-clip bg-white">
       <Container className="py-4">
         <BreadCrumb />
       </Container>
 
       <Container className="pb-20 max-w-4xl">
-        <h1 className="text-3xl md:text-4xl font-semibold font-inter text-black">
+        <h1 className="text-2xl font-semibold font-inter text-black sm:text-3xl md:text-4xl">
           Contact Us
         </h1>
         <p className="mt-4 text-gray-600 leading-relaxed">
@@ -23,23 +23,23 @@ export default function ContactPage() {
           Contact us using one of the options below.
         </p>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2">
-          <section className="rounded-lg border border-black/10 p-6">
+        <div className="mt-10 grid min-w-0 gap-6 sm:grid-cols-2">
+          <section className="min-w-0 rounded-lg border border-black/10 p-5 sm:p-6">
             <h2 className="text-lg font-semibold">Email</h2>
             <p className="mt-2 text-sm text-gray-600">For general questions and order support.</p>
             <a
               href="mailto:exclusive@gmail.com"
-              className="mt-4 inline-block text-sm font-medium text-[#DB4444] hover:underline"
+              className="mt-4 inline-block max-w-full break-words text-sm font-medium text-[#DB4444] hover:underline"
             >
               exclusive@gmail.com
             </a>
           </section>
-          <section className="rounded-lg border border-black/10 p-6">
+          <section className="min-w-0 rounded-lg border border-black/10 p-5 sm:p-6">
             <h2 className="text-lg font-semibold">Phone</h2>
             <p className="mt-2 text-sm text-gray-600">Call our customer support team.</p>
             <a
               href="tel:+8801588889999"
-              className="mt-4 inline-block text-sm font-medium text-[#DB4444] hover:underline"
+              className="mt-4 inline-block max-w-full break-words text-sm font-medium text-[#DB4444] hover:underline"
             >
               +88015-88888-9999
             </a>

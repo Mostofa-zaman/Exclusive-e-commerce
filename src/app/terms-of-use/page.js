@@ -36,7 +36,7 @@ const sections = [
 
 export default function TermsOfUsePage() {
   return (
-    <div className="bg-white">
+    <div className="min-w-0 overflow-x-clip bg-white">
       <Container className="py-4">
         <BreadCrumb />
       </Container>
@@ -45,7 +45,7 @@ export default function TermsOfUsePage() {
         <p className="text-sm font-medium uppercase tracking-[0.2em] text-[#DB4444]">
           Legal
         </p>
-        <h1 className="mt-3 text-3xl md:text-4xl font-semibold font-inter text-black">
+        <h1 className="mt-3 text-2xl font-semibold font-inter text-black sm:text-3xl md:text-4xl">
           Terms of Use
         </h1>
         <p className="mt-4 text-gray-600 leading-relaxed">
@@ -53,13 +53,13 @@ export default function TermsOfUsePage() {
           shopping website.
         </p>
 
-        <div className="mt-10 space-y-8">
+        <div className="mt-10 min-w-0 space-y-8">
           {sections.map((section) => (
             <section
               key={section.title}
-              className="border-b border-black/10 pb-8 last:border-b-0"
+              className="min-w-0 border-b border-black/10 pb-8 last:border-b-0"
             >
-              <h2 className="text-xl font-semibold text-black">{section.title}</h2>
+              <h2 className="text-lg font-semibold text-black sm:text-xl">{section.title}</h2>
               <p className="mt-3 text-sm md:text-base text-gray-600 leading-relaxed">
                 {section.body}
               </p>

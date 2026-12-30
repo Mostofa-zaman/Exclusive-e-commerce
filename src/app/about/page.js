@@ -4,10 +4,10 @@ import CoustomerService from "@/components/home/customerService/index";
 
 export default function About() {
   return (
-    <>
+    <div className="min-w-0 overflow-x-clip">
       <AboutBanner />
       <StatsSection />
       <CoustomerService />
-    </>
+    </div>
   );
 }

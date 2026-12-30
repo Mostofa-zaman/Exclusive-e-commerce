@@ -39,7 +39,7 @@ const statsData = [
 
 const StatsSection = () => {
   return (
-    <section className="pb-24 lg:pb-32">
+    <section className="overflow-hidden pb-24 lg:pb-32">
       <Container>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {statsData.map((item) => (
