@@ -243,7 +243,7 @@ const CheckoutPage = () => {
                     <input {...register("cardNumber")} placeholder="1234 5678 9012 3456" className={inputClass} inputMode="numeric" />
                     {errors.cardNumber && <p className="mt-1 text-xs text-red-500">{errors.cardNumber.message}</p>}
                   </div>
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 gap-4 xs:grid-cols-2">
                     <div>
                       <label className={labelClass}>Expiry (MM/YY)</label>
                       <input {...register("cardExpiry")} placeholder="MM/YY" className={inputClass} />

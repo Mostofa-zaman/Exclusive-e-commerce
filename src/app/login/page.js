@@ -48,7 +48,7 @@ export default function LoginPage() {
   };
 
   return (
-    <section className="overflow-x-clip py-10 lg:py-16">
+    <section className="overflow-x-clip py-8 sm:py-10 lg:py-16">
       <Container>
         <div className="grid min-w-0 grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:min-h-[60vh]">
           <div className="hidden lg:block">
@@ -56,7 +56,7 @@ export default function LoginPage() {
               src={authImage}
               alt="Shopping"
               sizes="(max-width: 1023px) 100vw, 50vw"
-              className="w-full max-h-[700px] object-cover rounded"
+              className="aspect-[4/5] w-full max-h-[700px] object-cover rounded"
             />
           </div>
 
@@ -64,7 +64,7 @@ export default function LoginPage() {
             <h1 className="text-2xl font-medium font-inter text-black sm:text-3xl md:text-4xl">Log in to Exclusive</h1>
             <p className="mt-4 text-gray-600">Enter your details below</p>
 
-            <form onSubmit={handleSubmit(onSubmit)} className="mt-10 space-y-8">
+            <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-6 sm:mt-10 sm:space-y-8">
               <div>
                 <input
                   type="email"
