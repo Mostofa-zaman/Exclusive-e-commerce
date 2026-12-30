@@ -12,7 +12,6 @@ import CustomerService from "@/components/home/customerService/index";
 export default function Home() {
   return (
   <>
-  
     <Banner/>
     <FlashSale/>
     <Category/>   
@@ -21,8 +20,6 @@ export default function Home() {
     <ExploreProduct/>
     <NewArrival/>
     <CustomerService/>
- 
-   
   </>
   );
 }
